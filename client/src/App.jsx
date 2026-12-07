@@ -18,6 +18,8 @@ import CartaPage from './pages/CartaPage.jsx';
 import ProveedoresPage from './pages/ProveedoresPage.jsx';
 import PortafolioPage from './pages/PortafolioPage.jsx';
 import NotasPage from './pages/NotasPage.jsx';
+import CartaNavidenaPage from './pages/CartaNavidenaPage.jsx';
+import PlantillaNavidenaPage from './pages/PlantillaNavidenaPage.jsx';
 
 
 export default function App() {
@@ -34,6 +36,8 @@ export default function App() {
           <Route path="/clientes"        element={<ProtectedRoute><ClientesPage /></ProtectedRoute>} />
           <Route path="/carrito"         element={<ProtectedRoute><CarritoPage /></ProtectedRoute>} />
           <Route path="/carta"           element={<ProtectedRoute><CartaPage /></ProtectedRoute>} />
+          <Route path="/carta-navidena" element={<ProtectedRoute roles={['admin', 'vendedor']}><CartaNavidenaPage /></ProtectedRoute>} />
+          <Route path="/configuracion/plantillas-navidenas" element={<ProtectedRoute roles={['admin']}><PlantillaNavidenaPage /></ProtectedRoute>} />
           <Route path="/empleados"       element={<ProtectedRoute roles={['admin']}><EmpleadosPage /></ProtectedRoute>} />
           <Route path="/usuarios"        element={<ProtectedRoute roles={['admin']}><UsuariosPage /></ProtectedRoute>} />
           <Route path="/ventas"          element={<ProtectedRoute roles={['admin']}><VentasPage /></ProtectedRoute>} />

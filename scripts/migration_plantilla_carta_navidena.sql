@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS public.plantilla_carta_navidena (
+  id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  fondo_data TEXT NOT NULL,
+  mensaje TEXT NOT NULL,
+  tipografia VARCHAR(40) NOT NULL DEFAULT 'Georgia',
+  tamano INTEGER NOT NULL DEFAULT 25,
+  color VARCHAR(7) NOT NULL DEFAULT '#476500',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
